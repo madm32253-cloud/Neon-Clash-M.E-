@@ -172,9 +172,31 @@
   <!-- Desktop Controls Bar (Bottom subtle hint) -->
   <div id="controls-hint" class="hidden md:flex absolute bottom-2 left-0 right-0 justify-center pointer-events-none z-20 px-4">
     <div class="glass-panel rounded-xl px-4 py-1.5 text-[11px] text-slate-300 flex flex-wrap items-center gap-4 border border-white/10">
-      <span><b class="text-cyan-300">اللاعب 1:</b> WASD حركة/قفز/نزول | <b>E</b> ضربة | <b>C</b> صد | <b>المسافة</b> قذيفة | <b>Q</b> السرعة القصوى | <b>X</b> قاضية</span>
+      <span><b class="text-cyan-300">اللاعب 1:</b> WASD حركة/قفز/نزول | <b>E</b> ضربة سريعة | <b>R</b> ضربة قوية | <b>C</b> صد | <b>المسافة</b> قذيفة | <b>Q</b> السرعة القصوى | <b>X</b> قاضية</span>
       <span id="p2-hint" class="text-slate-500">|</span>
-      <span id="p2-hint-keys"><b class="text-rose-400">اللاعب 2:</b> الأسهم حركة/قفز/صد | <b>J/1</b> خفيف | <b>K/2</b> قوي | <b>L/3</b> قذيفة | <b>U/4</b> اندفاع | <b>O/5</b> قاضية</span>
+      <span id="p2-hint-keys"><b class="text-rose-400">اللاعب 2:</b> الأسهم حركة | <b>J/1</b> سريع | <b>I/6</b> قوي | <b>K/2</b> صد | <b>L/3</b> قذيفة | <b>U/4</b> اندفاع | <b>O/5</b> قاضية</span>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls (Shown on small/touch screens during match) -->
+  <div id="touch-controls" class="hidden lg:hidden absolute bottom-3 left-0 right-0 px-3 flex items-end justify-between z-20 pointer-events-none">
+    <!-- D-Pad -->
+    <div class="flex gap-2 pointer-events-auto">
+      <button data-key="KeyA" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">◀</button>
+      <div class="flex flex-col gap-2">
+        <button data-key="KeyW" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">▲</button>
+        <button data-key="KeyS" class="touch-btn w-12 h-12 rounded-xl font-bold text-xs">نزول</button>
+      </div>
+      <button data-key="KeyD" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">▶</button>
+    </div>
+    <!-- Actions -->
+    <div class="grid grid-cols-3 gap-1.5 pointer-events-auto">
+      <button data-key="KeyE" class="touch-btn w-11 h-11 rounded-xl font-bold text-[10px] text-cyan-200">سريع</button>
+      <button data-key="KeyR" class="touch-btn w-11 h-11 rounded-xl font-bold text-[10px] text-orange-300 border-orange-400/50">قوي</button>
+      <button data-key="KeyC" class="touch-btn w-11 h-11 rounded-xl font-bold text-[10px] text-sky-300">صد</button>
+      <button data-key="Space" class="touch-btn w-11 h-11 rounded-xl font-bold text-[10px] text-indigo-300">قذيفة</button>
+      <button data-key="KeyQ" class="touch-btn w-11 h-11 rounded-xl font-bold text-[10px] text-amber-300">سرعة</button>
+      <button data-key="KeyX" class="touch-btn w-11 h-11 rounded-xl font-black text-[10px] text-yellow-200 border-amber-400/60">قاضية⚡</button>
     </div>
   </div>
 
@@ -276,7 +298,7 @@
             <div class="font-black text-cyan-300 mb-1">🔵 اللاعب 1 (ظل النيون)</div>
             <div class="text-slate-300 leading-relaxed">
               الحركة: <b>W</b> قفز • <b>A</b> يسار • <b>D</b> يمين • <b>S</b> نزول<br>
-              القتال: <b>E</b> ضربة/كومبو • <b>C</b> صد<br>
+              القتال: <b>E</b> ضربة سريعة • <b>R</b> ضربة قوية • <b>C</b> صد<br>
               قدرات: <b>المسافة</b> قذيفة • <b>Q</b> السرعة القصوى • <b>X</b> قاضية
             </div>
           </div>
@@ -284,7 +306,7 @@
             <div class="font-black text-rose-400 mb-1">🔴 اللاعب 2 (لهب النيون)</div>
             <div class="text-slate-300 leading-relaxed">
               الحركة: <b>الأسهم</b> (الأسفل صد)<br>
-              هجوم: <b>J / 1</b> خفيف • <b>K / 2</b> قوي<br>
+              هجوم: <b>J / 1</b> سريع • <b>I / 6</b> قوي • <b>K / 2</b> صد<br>
               قدرات: <b>L / 3</b> قذيفة • <b>U / 4</b> اندفاع • <b>O / 5</b> قاضية
             </div>
           </div>
@@ -1171,7 +1193,7 @@
       jump: justPressed.has('KeyW'),
       block: keys.has('KeyC') || keys.has('KeyS'),
       light: justPressed.has('KeyE'),
-      heavy: false,
+      heavy: justPressed.has('KeyR'),
       proj: justPressed.has('Space'),
       dash: justPressed.has('KeyQ'),
       ult: justPressed.has('KeyX'),
@@ -1183,9 +1205,9 @@
       left: keys.has('ArrowLeft'),
       right: keys.has('ArrowRight'),
       jump: justPressed.has('ArrowUp'),
-      block: keys.has('ArrowDown'),
+      block: keys.has('ArrowDown') || keys.has('KeyK') || keys.has('Digit2') || keys.has('Numpad2'),
       light: justPressed.has('KeyJ') || justPressed.has('Digit1') || justPressed.has('Numpad1'),
-      heavy: justPressed.has('KeyK') || justPressed.has('Digit2') || justPressed.has('Numpad2'),
+      heavy: justPressed.has('KeyI') || justPressed.has('Digit6') || justPressed.has('Numpad6'),
       proj: justPressed.has('KeyL') || justPressed.has('Digit3') || justPressed.has('Numpad3'),
       dash: justPressed.has('KeyU') || justPressed.has('Digit4') || justPressed.has('Numpad4'),
       ult: justPressed.has('KeyO') || justPressed.has('Digit5') || justPressed.has('Numpad5'),
