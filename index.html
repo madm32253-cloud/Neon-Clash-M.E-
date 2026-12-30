@@ -32,12 +32,12 @@
     .btn-neon:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.12); }
     .btn-neon:active { transform: translateY(1px) scale(0.98); }
     .glass-panel {
-      background: rgba(10, 14, 28, 0.78);
+      background: rgba(10, 14, 28, 0.82);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.12);
     }
     @keyframes pulseGlow {
-      0%, 100% { opacity: 0.75; }
+      0%, 100% { opacity: 0.78; }
       50% { opacity: 1; }
     }
     .pulse-glow { animation: pulseGlow 1.5s infinite; }
@@ -73,6 +73,17 @@
       touch-action: none;
     }
     .touch-btn:active { background: rgba(56,189,248,0.45); transform: scale(0.93); }
+
+    /* Custom subtle scrollbar for modals */
+    .modal-scroll::-webkit-scrollbar { width: 6px; }
+    .modal-scroll::-webkit-scrollbar-track { background: rgba(15,23,42,0.6); border-radius: 99px; }
+    .modal-scroll::-webkit-scrollbar-thumb { background: rgba(34,211,238,0.4); border-radius: 99px; }
+
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-pop { animation: toastPop 0.22s ease-out; }
   </style>
 </head>
 <body>
@@ -178,7 +189,7 @@
     </div>
   </div>
 
-  <!-- Mobile Touch Controls (Shown on small/touch screens during match) -->
+  <!-- Mobile Touch Controls (Single clean div) -->
   <div id="touch-controls" class="hidden lg:hidden absolute bottom-3 left-0 right-0 px-3 flex items-end justify-between z-20 pointer-events-none">
     <!-- D-Pad -->
     <div class="flex gap-2 pointer-events-auto">
@@ -200,54 +211,32 @@
     </div>
   </div>
 
-  <!-- Mobile Touch Controls (Shown on small/touch screens during match) -->
-  <div id="touch-controls" class="hidden lg:hidden absolute bottom-3 left-0 right-0 px-3 flex items-end justify-between z-20 pointer-events-none">
-    <!-- D-Pad -->
-    <div class="flex gap-2 pointer-events-auto">
-      <button data-key="KeyA" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">◀</button>
-      <div class="flex flex-col gap-2">
-        <button data-key="KeyW" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">▲</button>
-        <button data-key="KeyS" class="touch-btn w-12 h-12 rounded-xl font-bold text-xs">نزول</button>
-      </div>
-      <button data-key="KeyD" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">▶</button>
-    </div>
-    <!-- Actions -->
-    <div class="grid grid-cols-3 gap-1.5 pointer-events-auto">
-      <button data-key="KeyE" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-cyan-200">ضربة</button>
-      <button data-key="KeyC" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-sky-300">صد</button>
-      <button data-key="Space" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-indigo-300">قذيفة</button>
-      <button data-key="KeyQ" class="touch-btn w-11 h-11 rounded-xl font-bold text-[10px] text-amber-300">سرعة</button>
-      <button data-key="KeyX" class="touch-btn col-span-2 h-11 rounded-xl font-black text-xs text-yellow-200 border-amber-400/60">قاضية ⚡</button>
-    </div>
-  </div>
-
-  <!-- Mobile Touch Controls (Shown on small/touch screens during match) -->
-  <div id="touch-controls" class="hidden lg:hidden absolute bottom-3 left-0 right-0 px-3 flex items-end justify-between z-20 pointer-events-none">
-    <!-- D-Pad -->
-    <div class="flex gap-2 pointer-events-auto">
-      <button data-key="KeyA" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">◀</button>
-      <div class="flex flex-col gap-2">
-        <button data-key="KeyW" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">▲</button>
-        <button data-key="KeyS" class="touch-btn w-12 h-12 rounded-xl font-bold text-xs">صد</button>
-      </div>
-      <button data-key="KeyD" class="touch-btn w-12 h-12 rounded-xl font-bold text-lg">▶</button>
-    </div>
-    <!-- Actions -->
-    <div class="grid grid-cols-3 gap-1.5 pointer-events-auto">
-      <button data-key="KeyF" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-cyan-200">خفيف</button>
-      <button data-key="KeyG" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-sky-300">قوي</button>
-      <button data-key="KeyH" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-indigo-300">قذيفة</button>
-      <button data-key="KeyT" class="touch-btn w-11 h-11 rounded-xl font-bold text-[11px] text-amber-300">اندفاع</button>
-      <button data-key="KeyY" class="touch-btn col-span-2 h-11 rounded-xl font-black text-xs text-yellow-200 border-amber-400/60">قاضية ⚡</button>
-    </div>
-  </div>
-
   <!-- Start Menu Overlay -->
-  <div id="menu-screen" class="absolute inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="neon-border-wrap w-full max-w-xl">
-      <div class="bg-[#080c1a]/95 w-full rounded-[22px] p-6 sm:p-8 text-center">
+  <div id="menu-screen" class="absolute inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto">
+    <div class="neon-border-wrap w-full max-w-2xl my-auto">
+      <div class="bg-[#080c1a]/95 w-full rounded-[22px] p-5 sm:p-7 text-center">
+
+        <!-- Menu Top Bar: Coins + Shop / Daily / Achievements -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+          <div class="inline-flex items-center gap-1.5 bg-slate-900/90 border border-yellow-400/60 text-yellow-300 px-3.5 py-1.5 rounded-xl font-black text-sm shadow-[0_0_14px_rgba(250,204,21,0.18)]">
+            <span>🪙</span>
+            <span id="menu-coins">300</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <button id="btn-open-shop" class="btn-neon cursor-pointer px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/50 text-cyan-200 font-bold text-xs sm:text-sm">
+              🛒 المتجر
+            </button>
+            <button id="btn-open-daily" class="btn-neon cursor-pointer px-3 py-1.5 rounded-xl bg-yellow-500/15 border border-yellow-400/50 text-yellow-200 font-bold text-xs sm:text-sm">
+              📅 الدخول اليومي
+            </button>
+            <button id="btn-open-ach" class="btn-neon cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-200 font-bold text-xs sm:text-sm">
+              🏆 الإنجازات
+            </button>
+          </div>
+        </div>
+
         <!-- Geometric "M" Logo + Brand Credit Badge -->
-        <div class="flex flex-col items-center justify-center mb-3">
+        <div class="flex flex-col items-center justify-center mb-2">
           <div class="w-12 h-12 sm:w-14 sm:h-14 mb-2 drop-shadow-[0_0_16px_rgba(34,211,238,0.6)]">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
               <defs>
@@ -266,34 +255,38 @@
             <span>⚡</span>
           </div>
         </div>
-        <h1 class="text-4xl sm:text-6xl font-black mb-2 tracking-tight">
+        <h1 class="text-4xl sm:text-5xl font-black mb-1 tracking-tight">
           <span class="text-cyan-300 neon-blue">صراع</span>
           <span class="text-rose-400 neon-red"> النيون</span>
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base mb-6">
-          قتال 2D أكشن بقدرات خارقة، فيزياء سلسة، وتأثيرات بصرية سينيمائية
+        <p id="equipped-summary" class="text-[11px] sm:text-xs text-cyan-200/85 mb-4">
+          السلاح: سيف النيون • القدرة: لا يوجد
         </p>
 
         <!-- Mode Buttons -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-          <button id="btn-mode-ai" class="btn-neon rounded-2xl py-3.5 px-5 font-black text-base sm:text-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.45)]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button id="btn-mode-ai" class="btn-neon cursor-pointer rounded-2xl py-3.5 px-5 font-black text-base sm:text-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.45)]">
             🤖 لاعب ضد الذكاء الاصطناعي
           </button>
-          <button id="btn-mode-2p" class="btn-neon rounded-2xl py-3.5 px-5 font-black text-base sm:text-lg bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-[0_0_20px_rgba(244,63,94,0.45)]">
+          <button id="btn-mode-2p" class="btn-neon cursor-pointer rounded-2xl py-3.5 px-5 font-black text-base sm:text-lg bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-[0_0_20px_rgba(244,63,94,0.45)]">
             👥 لاعبان (نفس الجهاز)
           </button>
         </div>
 
-        <!-- AI Difficulty Selector -->
-        <div class="flex items-center justify-center gap-2 mb-5 text-xs sm:text-sm">
-          <span class="text-slate-400 font-bold">مستوى الذكاء:</span>
-          <button data-diff="easy" class="diff-btn px-3 py-1 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white">سهل</button>
-          <button data-diff="normal" class="diff-btn px-3 py-1 rounded-lg bg-cyan-500/30 border border-cyan-400 text-cyan-200 font-bold">متوسط</button>
-          <button data-diff="hard" class="diff-btn px-3 py-1 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white">صعب</button>
+        <!-- 5-Level AI Difficulty Selector -->
+        <div class="mb-4">
+          <div class="text-xs text-slate-400 font-bold mb-2">مستوى صعوبة الروبوت (والجائزة عند الفوز):</div>
+          <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs" id="diff-selector">
+            <button data-diff="easy" class="diff-btn cursor-pointer px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white">مبتدئ (40 🪙)</button>
+            <button data-diff="normal" class="diff-btn cursor-pointer px-3 py-1.5 rounded-lg bg-cyan-500/30 border border-cyan-400 text-cyan-200 font-bold">عادي (80 🪙)</button>
+            <button data-diff="hard" class="diff-btn cursor-pointer px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white">محترف (160 🪙)</button>
+            <button data-diff="insane" class="diff-btn cursor-pointer px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white">جنوني (300 🪙)</button>
+            <button data-diff="legend" class="diff-btn cursor-pointer px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white">أسطوري (550 🪙)</button>
+          </div>
         </div>
 
         <!-- Controls Card -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right text-xs bg-slate-900/70 rounded-2xl p-3.5 border border-white/10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right text-xs bg-slate-900/70 rounded-2xl p-3 border border-white/10">
           <div>
             <div class="font-black text-cyan-300 mb-1">🔵 اللاعب 1 (ظل النيون)</div>
             <div class="text-slate-300 leading-relaxed">
@@ -315,14 +308,69 @@
     </div>
   </div>
 
+  <!-- Shop Modal -->
+  <div id="shop-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="neon-border-wrap w-full max-w-3xl">
+      <div class="bg-[#080c1a]/95 rounded-[22px] p-5 sm:p-6 max-h-[88vh] flex flex-col">
+        <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <h2 class="text-xl sm:text-2xl font-black text-cyan-300 neon-blue">🛒 متجر النيون</h2>
+            <span class="bg-slate-900 border border-yellow-400/60 text-yellow-300 px-3 py-1 rounded-xl font-black text-xs sm:text-sm">🪙 <span id="shop-coins">300</span></span>
+          </div>
+          <button data-close="shop-modal" class="cursor-pointer w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black">✕</button>
+        </div>
+
+        <!-- Shop Sub-tabs -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button data-cat="weapons" class="shop-tab cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200">🔫 الأسلحة</button>
+          <button data-cat="powers" class="shop-tab cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-white/10 text-slate-300">⚡ القدرات الخارقة</button>
+          <button data-cat="crates" class="shop-tab cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-white/10 text-slate-300">🎁 صناديق الوقت</button>
+        </div>
+
+        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto modal-scroll pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Login Modal -->
+  <div id="daily-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="neon-border-wrap w-full max-w-2xl">
+      <div class="bg-[#080c1a]/95 rounded-[22px] p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-white/10">
+          <h2 class="text-xl sm:text-2xl font-black text-yellow-300 neon-gold">📅 مكافأة الدخول اليومي</h2>
+          <button data-close="daily-modal" class="cursor-pointer w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black">✕</button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mb-4">ادخل كل يوم عشان تاخد عملات مجانية، والمكافأة بتزيد مع استمرار السلسلة!</p>
+        <div id="daily-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-5"></div>
+        <button id="btn-claim-daily" class="btn-neon cursor-pointer w-full py-3 rounded-xl font-black text-sm sm:text-base bg-yellow-400 text-slate-950 disabled:opacity-50 disabled:cursor-not-allowed">
+          استلم مكافأة اليوم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div id="ach-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="neon-border-wrap w-full max-w-3xl">
+      <div class="bg-[#080c1a]/95 rounded-[22px] p-5 sm:p-6 max-h-[88vh] flex flex-col">
+        <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-white/10">
+          <h2 class="text-xl sm:text-2xl font-black text-emerald-300">🏆 الإنجازات والجوائز</h2>
+          <button data-close="ach-modal" class="cursor-pointer w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black">✕</button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mb-4">كل ما صعوبة الإنجاز تزيد، جايزة العملات بتكبر معاه!</p>
+        <div id="ach-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto modal-scroll pr-1"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Pause Overlay -->
   <div id="pause-screen" class="hidden absolute inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
     <div class="glass-panel rounded-3xl p-7 text-center max-w-sm w-full border border-white/15">
       <h2 class="text-3xl font-black text-amber-300 neon-gold mb-5">إيقاف مؤقت</h2>
       <div class="flex flex-col gap-3">
-        <button id="btn-resume" class="btn-neon rounded-xl py-3 font-black bg-cyan-500 text-slate-950">استئناف اللعب</button>
-        <button id="btn-restart-pause" class="btn-neon rounded-xl py-3 font-bold bg-slate-700 text-white">إعادة المباراة</button>
-        <button id="btn-home-pause" class="btn-neon rounded-xl py-3 font-bold bg-slate-800 text-slate-300 border border-white/10">القائمة الرئيسية</button>
+        <button id="btn-resume" class="btn-neon cursor-pointer rounded-xl py-3 font-black bg-cyan-500 text-slate-950">استئناف اللعب</button>
+        <button id="btn-restart-pause" class="btn-neon cursor-pointer rounded-xl py-3 font-bold bg-slate-700 text-white">إعادة المباراة</button>
+        <button id="btn-home-pause" class="btn-neon cursor-pointer rounded-xl py-3 font-bold bg-slate-800 text-slate-300 border border-white/10">القائمة الرئيسية</button>
       </div>
     </div>
   </div>
@@ -332,18 +380,124 @@
     <div class="glass-panel rounded-3xl p-7 sm:p-9 text-center max-w-md w-full border border-amber-400/35 shadow-[0_0_50px_rgba(251,191,36,0.25)]">
       <div class="text-5xl mb-2">🏆</div>
       <h2 id="winner-title" class="text-3xl sm:text-4xl font-black mb-2 text-amber-300 neon-gold">انتهت المعركة!</h2>
-      <p id="winner-sub" class="text-slate-300 text-sm mb-6"></p>
+      <p id="winner-sub" class="text-slate-300 text-sm mb-3"></p>
+      <div id="winner-reward" class="hidden mb-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-yellow-400/15 border border-yellow-400/60 text-yellow-300 font-black text-base"></div>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <button id="btn-rematch" class="btn-neon flex-1 rounded-xl py-3 px-5 font-black bg-gradient-to-r from-cyan-500 to-blue-600 text-white">إعادة اللعب ⚡</button>
-        <button id="btn-menu" class="btn-neon flex-1 rounded-xl py-3 px-5 font-bold bg-slate-800 text-slate-200 border border-white/15">القائمة الرئيسية</button>
+        <button id="btn-rematch" class="btn-neon cursor-pointer flex-1 rounded-xl py-3 px-5 font-black bg-gradient-to-r from-cyan-500 to-blue-600 text-white">إعادة اللعب ⚡</button>
+        <button id="btn-menu" class="btn-neon cursor-pointer flex-1 rounded-xl py-3 px-5 font-bold bg-slate-800 text-slate-200 border border-white/15">القائمة الرئيسية</button>
       </div>
     </div>
   </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900/95 border border-cyan-400 text-slate-50 px-5 py-2.5 rounded-xl font-bold text-sm shadow-2xl toast-pop"></div>
 </div>
 
 <script>
 (() => {
   'use strict';
+
+  // =========================================================
+  // 0. Economy, Shop, Daily Login, AI Levels & Achievements
+  // =========================================================
+  const STORE_KEY = 'neon_clash_me_v2';
+
+  const WEAPONS = [
+    { id: 'w_sword',   name: 'سيف النيون',    desc: 'السلاح الافتراضي (+0 ضرر إضافي)', price: 0,   bonusLight: 0,  bonusHeavy: 0,  bonusProj: 0,  energyRegen: 3.5 },
+    { id: 'w_laser',   name: 'مسدس الليزر',   desc: '+4 ضرر للضربة السريعة والقذيفة',  price: 120, bonusLight: 4,  bonusHeavy: 0,  bonusProj: 4,  energyRegen: 3.5 },
+    { id: 'w_plasma',  name: 'رشاش البلازما', desc: '+8 ضرر للضربة القوية والقذيفة',   price: 280, bonusLight: 0,  bonusHeavy: 8,  bonusProj: 8,  energyRegen: 3.5 },
+    { id: 'w_sniper',  name: 'قناصة النيون',  desc: '+14 ضرر لجميع الهجمات',           price: 520, bonusLight: 14, bonusHeavy: 14, bonusProj: 14, energyRegen: 3.5 },
+    { id: 'w_thunder', name: 'مدفع الصاعقة',  desc: '+20 ضرر للجميع + شحن طاقة أسرع',  price: 900, bonusLight: 20, bonusHeavy: 20, bonusProj: 20, energyRegen: 7.0 },
+  ];
+
+  const POWERS = [
+    { id: 'p_shield', name: 'درع الطاقة',     desc: '+30 صحة قصوى (Max HP) في القتال',     price: 200 },
+    { id: 'p_speed',  name: 'سرعة البرق',     desc: '+20% سرعة حركة للاعب 1',              price: 350 },
+    { id: 'p_double', name: 'الضربة المزدوجة', desc: '+25% ضرر إضافي على كل الضربات',      price: 600 },
+    { id: 'p_charge', name: 'شحن فوري',       desc: 'ابدأ الجولة بـ 70% طاقة بدل 30%',     price: 850 },
+  ];
+
+  const CRATES = [
+    { id: 'c_bronze', name: 'صندوق برونزي',        desc: 'يفتح بعد 10 ثوانٍ • جائزة: 80 - 200 🪙',   price: 50,  seconds: 10,  min: 80,  max: 200 },
+    { id: 'c_silver', name: 'صندوق فضي',           desc: 'يفتح بعد دقيقة واحدة • جائزة: 250 - 550 🪙', price: 150, seconds: 60,  min: 250, max: 550 },
+    { id: 'c_gold',   name: 'صندوق ذهبي أسطوري',   desc: 'يفتح بعد 3 دقائق • جائزة: 700 - 1500 🪙',  price: 400, seconds: 180, min: 700, max: 1500 },
+  ];
+
+  const AI_LEVELS = {
+    easy:   { id: 'easy',   name: 'مبتدئ',  hp: 100, mult: 0.50, reward: 40  },
+    normal: { id: 'normal', name: 'عادي',   hp: 130, mult: 0.85, reward: 80  },
+    hard:   { id: 'hard',   name: 'محترف',  hp: 165, mult: 1.15, reward: 160 },
+    insane: { id: 'insane', name: 'جنوني',  hp: 210, mult: 1.40, reward: 300 },
+    legend: { id: 'legend', name: 'أسطوري', hp: 260, mult: 1.65, reward: 550 },
+  };
+
+  const DAILY_REWARDS = [50, 80, 120, 160, 220, 300, 500];
+
+  const ACHIEVEMENTS = [
+    { id: 'a_win1',   name: 'أول انتصار',      desc: 'حقق انتصاراً واحداً ضد الروبوت',              tier: 'سهل',     badge: 'bg-emerald-500/20 text-emerald-300', reward: 100,  target: 1, type: 'wins' },
+    { id: 'a_buy2',   name: 'مجهّز للقتال',    desc: 'اشترِ عنصرين من الأسلحة أو القدرات',          tier: 'سهل',     badge: 'bg-emerald-500/20 text-emerald-300', reward: 150,  target: 2, type: 'bought' },
+    { id: 'a_win5',   name: 'صائد الروبوتات',  desc: 'حقق 5 انتصارات ضد الروبوت',                   tier: 'متوسط',   badge: 'bg-yellow-500/20 text-yellow-300',  reward: 300,  target: 5, type: 'wins' },
+    { id: 'a_crate2', name: 'صياد الكنوز',     desc: 'افتح صندوقين من صناديق الوقت',                tier: 'متوسط',   badge: 'bg-yellow-500/20 text-yellow-300',  reward: 350,  target: 2, type: 'crates' },
+    { id: 'a_hard3',  name: 'قاهر المحترفين',  desc: 'اهزم روبوت محترف/جنوني/أسطوري 3 مرات',        tier: 'صعب',     badge: 'bg-rose-500/20 text-rose-300',      reward: 700,  target: 3, type: 'hardWins' },
+    { id: 'a_legend', name: 'الأسطورة',        desc: 'اهزم الروبوت الأسطوري مرة واحدة',             tier: 'أسطوري',  badge: 'bg-purple-500/25 text-purple-200',  reward: 1500, target: 1, type: 'legendWins' },
+  ];
+
+  const defaultSave = {
+    coins: 300,
+    ownedWeapons: ['w_sword'],
+    equippedWeapon: 'w_sword',
+    ownedPowers: [],
+    equippedPower: null,
+    activeCrates: {},
+    cratesOpened: 0,
+    wins: 0,
+    hardWins: 0,
+    legendWins: 0,
+    dailyDay: 0,
+    lastDailyDate: '',
+    claimedAch: [],
+    aiDifficulty: 'normal',
+  };
+
+  let saveData = { ...defaultSave };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      saveData = { ...defaultSave, ...parsed };
+      if (!saveData.ownedWeapons.includes('w_sword')) saveData.ownedWeapons.unshift('w_sword');
+    }
+  } catch (_) {}
+
+  function persist() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(saveData)); } catch (_) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
+
+  function getEquippedWeaponObj() {
+    return WEAPONS.find(w => w.id === saveData.equippedWeapon) || WEAPONS[0];
+  }
+  function getEquippedPowerObj() {
+    return POWERS.find(p => p.id === saveData.equippedPower) || null;
+  }
+
+  function updateEconomyUI() {
+    document.getElementById('menu-coins').textContent = saveData.coins;
+    const sc = document.getElementById('shop-coins');
+    if (sc) sc.textContent = saveData.coins;
+    const w = getEquippedWeaponObj();
+    const p = getEquippedPowerObj();
+    document.getElementById('equipped-summary').textContent =
+      `السلاح: ${w.name} • القدرة: ${p ? p.name : 'لا يوجد'}`;
+  }
 
   // =========================================================
   // 1. Audio Engine (Web Audio API - No external files)
@@ -481,6 +635,7 @@
     p2HintKeys: document.getElementById('p2-hint-keys'),
     winnerTitle: document.getElementById('winner-title'),
     winnerSub: document.getElementById('winner-sub'),
+    winnerReward: document.getElementById('winner-reward'),
     btnMute: document.getElementById('btn-mute'),
   };
 
@@ -503,13 +658,8 @@
     keys.add(k);
     sfx.unlock();
   });
-  window.addEventListener('keyup', (e) => {
-    keys.delete(e.code);
-  });
-  window.addEventListener('blur', () => {
-    keys.clear();
-    justPressed.clear();
-  });
+  window.addEventListener('keyup', (e) => keys.delete(e.code));
+  window.addEventListener('blur', () => { keys.clear(); justPressed.clear(); });
 
   // Touch controls binding
   document.querySelectorAll('.touch-btn').forEach((btn) => {
@@ -520,10 +670,7 @@
       if (!keys.has(code)) justPressed.add(code);
       keys.add(code);
     };
-    const release = (e) => {
-      e.preventDefault();
-      keys.delete(code);
-    };
+    const release = (e) => { e.preventDefault(); keys.delete(code); };
     btn.addEventListener('touchstart', press, { passive: false });
     btn.addEventListener('touchend', release, { passive: false });
     btn.addEventListener('mousedown', press);
@@ -536,7 +683,7 @@
   // =========================================================
   let gameState = 'menu'; // menu | intro | fighting | roundOver | matchOver | paused
   let mode = 'ai';        // ai | 2p
-  let aiDifficulty = 'normal'; // easy | normal | hard
+  let aiDifficulty = saveData.aiDifficulty || 'normal';
   let roundNum = 1;
   let roundTimer = 99;
   let stateTimer = 0;
@@ -546,7 +693,6 @@
   let flashAlpha = 0;
   let flashColor = '#ffffff';
   let ultimateOverlay = 0;
-  let ultimateColor = '#22d3ee';
   let particles = [];
   let projectiles = [];
   let floatingTexts = [];
@@ -608,8 +754,9 @@
       this.maxEnergy = 100;
       this.energy = 30;
       this.roundsWon = 0;
+      this.moveSpeed = 385;
+      this.energyRegenRate = 3.5;
 
-      // States: idle, run, jump, block, attack_light, attack_heavy, projectile, dash, ultimate, hit, ko
       this.state = 'idle';
       this.stateTime = 0;
       this.hasHit = false;
@@ -621,14 +768,37 @@
       this.aiAction = 'idle';
     }
 
+    applyEquippedLoadout() {
+      if (this.id === 'p1') {
+        const w = getEquippedWeaponObj();
+        const p = getEquippedPowerObj();
+        this.maxHp = p && p.id === 'p_shield' ? 130 : 100;
+        this.moveSpeed = p && p.id === 'p_speed' ? Math.round(385 * 1.2) : 385;
+        this.energyRegenRate = w.energyRegen;
+        this.startEnergy = p && p.id === 'p_charge' ? 70 : 30;
+      } else {
+        const lvl = AI_LEVELS[aiDifficulty] || AI_LEVELS.normal;
+        this.maxHp = mode === 'ai' ? lvl.hp : 100;
+        this.moveSpeed = 385;
+        this.energyRegenRate = 3.5;
+        this.startEnergy = 30;
+      }
+    }
+
+    getDamageMult() {
+      if (this.id === 'p1' && saveData.equippedPower === 'p_double') return 1.25;
+      return 1;
+    }
+
     resetForRound(x, facing) {
+      this.applyEquippedLoadout();
       this.x = x;
       this.y = GROUND_Y;
       this.vx = 0;
       this.vy = 0;
       this.facing = facing;
       this.hp = this.maxHp;
-      this.energy = Math.max(30, this.energy * 0.5);
+      this.energy = Math.max(this.startEnergy || 30, this.energy * 0.5);
       this.state = 'idle';
       this.stateTime = 0;
       this.hasHit = false;
@@ -638,112 +808,77 @@
       this.aiCooldown = 0.25;
     }
 
-    get onGround() {
-      return this.y >= GROUND_Y - 1;
-    }
+    get onGround() { return this.y >= GROUND_Y - 1; }
 
     getHurtbox() {
       const h = this.state === 'block' ? this.height * 0.92 : this.height;
-      return {
-        x: this.x - this.width / 2,
-        y: this.y - h,
-        w: this.width,
-        h,
-      };
+      return { x: this.x - this.width / 2, y: this.y - h, w: this.width, h };
     }
 
     getHitbox() {
       if (this.hasHit) return null;
+      const w = this.id === 'p1' ? getEquippedWeaponObj() : WEAPONS[0];
+      const mult = this.getDamageMult();
+
       if (this.state === 'attack_light' && this.stateTime > 0.06 && this.stateTime < 0.20) {
         return {
           x: this.facing === 1 ? this.x + 12 : this.x - 86,
-          y: this.y - 102,
-          w: 74,
-          h: 36,
-          damage: 7,
-          knockback: 210,
-          hitstun: 0.22,
-          energyGain: 9,
-          heavy: false,
+          y: this.y - 102, w: 74, h: 36,
+          damage: Math.round((7 + w.bonusLight) * mult),
+          knockback: 210, hitstun: 0.22, energyGain: 9, heavy: false,
         };
       }
       if (this.state === 'attack_heavy' && this.stateTime > 0.14 && this.stateTime < 0.32) {
         return {
           x: this.facing === 1 ? this.x + 10 : this.x - 108,
-          y: this.y - 112,
-          w: 98,
-          h: 48,
-          damage: 14,
-          knockback: 380,
-          hitstun: 0.34,
-          energyGain: 14,
-          heavy: true,
+          y: this.y - 112, w: 98, h: 48,
+          damage: Math.round((14 + w.bonusHeavy) * mult),
+          knockback: 380, hitstun: 0.34, energyGain: 14, heavy: true,
         };
       }
       if (this.state === 'dash' && this.stateTime > 0.04 && this.stateTime < 0.26) {
         return {
-          x: this.x - 42,
-          y: this.y - 115,
-          w: 84,
-          h: 95,
-          damage: 15,
-          knockback: 420,
-          hitstun: 0.36,
-          energyGain: 5,
-          heavy: true,
+          x: this.x - 42, y: this.y - 115, w: 84, h: 95,
+          damage: Math.round((15 + Math.round(w.bonusHeavy * 0.5)) * mult),
+          knockback: 420, hitstun: 0.36, energyGain: 5, heavy: true,
         };
       }
       if (this.state === 'ultimate' && this.stateTime > 0.32 && this.stateTime < 0.62) {
         return {
           x: this.facing === 1 ? this.x - 20 : this.x - 260,
-          y: this.y - 170,
-          w: 280,
-          h: 170,
-          damage: 32,
-          knockback: 620,
-          hitstun: 0.52,
-          energyGain: 0,
-          heavy: true,
-          isUlt: true,
+          y: this.y - 170, w: 280, h: 170,
+          damage: Math.round((32 + w.bonusHeavy) * mult),
+          knockback: 620, hitstun: 0.52, energyGain: 0, heavy: true, isUlt: true,
         };
       }
       return null;
     }
 
-    canAct() {
-      return ['idle', 'run', 'jump', 'block'].includes(this.state);
-    }
+    canAct() { return ['idle', 'run', 'jump', 'block'].includes(this.state); }
 
     startAttack(type) {
       if (!this.canAct()) return false;
+      const w = this.id === 'p1' ? getEquippedWeaponObj() : WEAPONS[0];
+      const mult = this.getDamageMult();
+
       if (type === 'light') {
-        this.state = 'attack_light';
-        this.stateTime = 0;
-        this.hasHit = false;
-        this.vx *= 0.25;
-        sfx.swing();
-        return true;
+        this.state = 'attack_light'; this.stateTime = 0; this.hasHit = false;
+        this.vx *= 0.25; sfx.swing(); return true;
       }
       if (type === 'heavy') {
-        this.state = 'attack_heavy';
-        this.stateTime = 0;
-        this.hasHit = false;
-        this.vx = this.facing * 120;
-        sfx.swing();
-        return true;
+        this.state = 'attack_heavy'; this.stateTime = 0; this.hasHit = false;
+        this.vx = this.facing * 120; sfx.swing(); return true;
       }
       if (type === 'projectile' && this.energy >= 25) {
         this.energy -= 25;
-        this.state = 'projectile';
-        this.stateTime = 0;
-        this.vx *= 0.1;
+        this.state = 'projectile'; this.stateTime = 0; this.vx *= 0.1;
         projectiles.push({
           owner: this.id,
           x: this.x + this.facing * 52,
           y: this.y - 78,
           vx: this.facing * 720,
           radius: 18,
-          damage: 12,
+          damage: Math.round((12 + w.bonusProj) * mult),
           color: this.color,
           accent: this.accent,
           life: 1.8,
@@ -754,9 +889,7 @@
       }
       if (type === 'dash' && this.energy >= 35) {
         this.energy -= 35;
-        this.state = 'dash';
-        this.stateTime = 0;
-        this.hasHit = false;
+        this.state = 'dash'; this.stateTime = 0; this.hasHit = false;
         this.vx = this.facing * 880;
         spawnParticles(this.x, this.y - 60, this.color, 14, 300, 4.5);
         sfx.dash();
@@ -764,14 +897,8 @@
       }
       if (type === 'ultimate' && this.energy >= 100) {
         this.energy = 0;
-        this.state = 'ultimate';
-        this.stateTime = 0;
-        this.hasHit = false;
-        this.vx = 0;
-        slowMoTimer = 0.45;
-        ultimateOverlay = 0.65;
-        ultimateColor = this.color;
-        screenShake = 14;
+        this.state = 'ultimate'; this.stateTime = 0; this.hasHit = false; this.vx = 0;
+        slowMoTimer = 0.45; ultimateOverlay = 0.65; screenShake = 14;
         showBanner('الضربة القاضية ⚡', this.color, 0.7);
         spawnParticles(this.x, this.y - 80, this.color, 36, 520, 6);
         sfx.ultimate();
@@ -802,17 +929,12 @@
       this.stateTime = 0;
       this.hitstunDur = hitstun;
 
-      // Combo update
       attacker.combo += 1;
       attacker.comboTimer = 1.65;
 
-      // Game feel
       hitStop = isUlt ? 0.14 : (isHeavy ? 0.075 : 0.04);
       screenShake = Math.max(screenShake, isUlt ? 24 : (isHeavy ? 11 : 5));
-      if (isUlt) {
-        flashColor = attacker.color;
-        flashAlpha = 0.55;
-      }
+      if (isUlt) { flashColor = attacker.color; flashAlpha = 0.55; }
 
       spawnParticles(this.x, this.y - 76, attacker.color, isUlt ? 40 : (isHeavy ? 18 : 10), isUlt ? 550 : 320, isUlt ? 6 : 4);
       spawnFloatingText(this.x, this.y - 145, `-${dmg}`, isUlt ? '#fde047' : attacker.accent, isUlt ? 1.45 : (isHeavy ? 1.15 : 0.95));
@@ -835,12 +957,10 @@
         if (this.comboTimer <= 0) this.combo = 0;
       }
 
-      // Passive small energy regen
       if (gameState === 'fighting' && this.state !== 'ko') {
-        this.energy = Math.min(this.maxEnergy, this.energy + dt * 3.5);
+        this.energy = Math.min(this.maxEnergy, this.energy + dt * this.energyRegenRate);
       }
 
-      // Motion trails during fast states
       if (['dash', 'ultimate', 'attack_heavy'].includes(this.state) || Math.abs(this.vx) > 520) {
         this.trails.push({ x: this.x, y: this.y, facing: this.facing, life: 0.22 });
       }
@@ -849,16 +969,13 @@
         if (this.trails[i].life <= 0) this.trails.splice(i, 1);
       }
 
-      // Auto face opponent when able to act
       if (this.canAct() && opp.state !== 'ko') {
         this.facing = opp.x >= this.x ? 1 : -1;
       }
 
-      // State transitions
       if (this.state === 'hit') {
         if (this.stateTime >= (this.hitstunDur || 0.25)) {
-          this.state = this.onGround ? 'idle' : 'jump';
-          this.stateTime = 0;
+          this.state = this.onGround ? 'idle' : 'jump'; this.stateTime = 0;
         }
       } else if (this.state === 'attack_light' && this.stateTime >= 0.26) {
         this.state = 'idle'; this.stateTime = 0;
@@ -872,7 +989,6 @@
         this.state = 'idle'; this.stateTime = 0;
       }
 
-      // Process player/AI inputs
       if (gameState === 'fighting' && this.canAct() && input) {
         if (input.ult && this.startAttack('ultimate')) {
           // started
@@ -885,23 +1001,20 @@
         } else if (input.light && this.startAttack('light')) {
           // started
         } else if (input.block && this.onGround) {
-          this.state = 'block';
-          this.vx *= 0.6;
+          this.state = 'block'; this.vx *= 0.6;
         } else {
-          const speed = 385;
           if (input.left) {
-            this.vx = -speed;
+            this.vx = -this.moveSpeed;
             if (this.onGround) this.state = 'run';
           } else if (input.right) {
-            this.vx = speed;
+            this.vx = this.moveSpeed;
             if (this.onGround) this.state = 'run';
           } else {
             this.vx *= 0.72;
             if (this.onGround) this.state = 'idle';
           }
           if (input.jump && this.onGround) {
-            this.vy = -830;
-            this.state = 'jump';
+            this.vy = -830; this.state = 'jump';
             sfx.jump();
             spawnParticles(this.x, GROUND_Y, this.accent, 6, 130, 3);
           }
@@ -910,23 +1023,18 @@
         this.vx *= Math.pow(0.06, dt);
       }
 
-      // Physics
       this.vy += GRAVITY * dt;
       this.x += this.vx * dt;
       this.y += this.vy * dt;
 
       if (this.y >= GROUND_Y) {
-        this.y = GROUND_Y;
-        this.vy = 0;
+        this.y = GROUND_Y; this.vy = 0;
         if (this.state === 'jump') this.state = 'idle';
       }
-
-      // Arena bounds
       this.x = Math.max(STAGE_LEFT, Math.min(STAGE_RIGHT, this.x));
     }
 
     draw(ctx) {
-      // Draw motion trails
       for (const t of this.trails) {
         ctx.save();
         ctx.globalAlpha = (t.life / 0.22) * 0.35;
@@ -942,7 +1050,6 @@
       ctx.save();
       ctx.translate(this.x, this.y);
 
-      // Floor glow shadow
       const shadowScale = Math.max(0.4, 1 - (GROUND_Y - this.y) / 360);
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -961,16 +1068,10 @@
       const breathe = Math.sin(this.animTime * 6) * 3;
       const runSwing = this.state === 'run' ? Math.sin(this.animTime * 18) * 18 : 0;
 
-      if (this.state === 'ko') {
-        ctx.translate(0, -14);
-        ctx.rotate(-Math.PI / 2 + 0.08);
-      } else if (this.state === 'hit') {
-        ctx.rotate(-0.18);
-      } else if (this.state === 'dash') {
-        ctx.rotate(0.24);
-      }
+      if (this.state === 'ko') { ctx.translate(0, -14); ctx.rotate(-Math.PI / 2 + 0.08); }
+      else if (this.state === 'hit') ctx.rotate(-0.18);
+      else if (this.state === 'dash') ctx.rotate(0.24);
 
-      // Ultimate aura ring
       if (this.state === 'ultimate') {
         const pulse = 1 + Math.sin(this.animTime * 30) * 0.15;
         ctx.save();
@@ -982,7 +1083,6 @@
         ctx.arc(0, -70, 74 * pulse, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Massive beam during active frames
         if (this.stateTime > 0.3 && this.stateTime < 0.66) {
           const grad = ctx.createLinearGradient(0, -70, 290, -70);
           grad.addColorStop(0, '#ffffff');
@@ -999,49 +1099,28 @@
       ctx.shadowColor = this.color;
       ctx.shadowBlur = 14;
 
-      // Legs
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 14;
       ctx.lineCap = 'round';
-      // Back leg
-      ctx.beginPath();
-      ctx.moveTo(-8, -50);
-      ctx.lineTo(-14 - runSwing, -8);
-      ctx.stroke();
-      // Front leg
-      ctx.beginPath();
-      ctx.moveTo(8, -50);
-      ctx.lineTo(14 + runSwing, -8);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-8, -50); ctx.lineTo(-14 - runSwing, -8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8, -50);  ctx.lineTo(14 + runSwing, -8);  ctx.stroke();
 
-      // Torso (Cyber armor)
       ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = this.color;
       ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(-24, -104 + breathe, 48, 58, 12);
-      ctx.fill();
-      ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-24, -104 + breathe, 48, 58, 12); ctx.fill(); ctx.stroke();
 
-      // Glowing chest core
       ctx.fillStyle = this.accent;
-      ctx.beginPath();
-      ctx.arc(6, -78 + breathe, 7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(6, -78 + breathe, 7, 0, Math.PI * 2); ctx.fill();
 
-      // Head & Neon Visor
       ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = this.color;
       ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(0, -120 + breathe, 20, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -120 + breathe, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = this.color;
       ctx.fillRect(2, -126 + breathe, 18, 7);
 
-      // Headband scarf trail
       ctx.strokeStyle = this.color;
       ctx.lineWidth = 5;
       ctx.beginPath();
@@ -1049,124 +1128,65 @@
       ctx.quadraticCurveTo(-38, -118 + Math.sin(this.animTime * 12) * 10, -52, -104 + Math.cos(this.animTime * 10) * 8);
       ctx.stroke();
 
-      // Arms / Attacks
-      const armColor = this.accent;
       if (this.state === 'block') {
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.moveTo(22, -108);
-        ctx.lineTo(28, -54);
-        ctx.stroke();
-        // Energy shield arc
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(14, -78, 34, -0.9, 0.9);
-        ctx.stroke();
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(22, -108); ctx.lineTo(28, -54); ctx.stroke();
+        ctx.strokeStyle = this.color; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(14, -78, 34, -0.9, 0.9); ctx.stroke();
       } else if (this.state === 'attack_light') {
-        ctx.strokeStyle = armColor;
-        ctx.lineWidth = 12;
-        ctx.beginPath();
-        ctx.moveTo(10, -90);
-        ctx.lineTo(74, -88);
-        ctx.stroke();
-        // Punch flash
+        ctx.strokeStyle = this.accent; ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.moveTo(10, -90); ctx.lineTo(74, -88); ctx.stroke();
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(76, -88, 12, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(76, -88, 12, 0, Math.PI * 2); ctx.fill();
       } else if (this.state === 'attack_heavy') {
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = 15;
-        ctx.beginPath();
-        ctx.moveTo(10, -92);
-        ctx.lineTo(94, -78);
-        ctx.stroke();
-        // Slash arc
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.arc(46, -82, 54, -1.0, 0.6);
-        ctx.stroke();
+        ctx.strokeStyle = this.color; ctx.lineWidth = 15;
+        ctx.beginPath(); ctx.moveTo(10, -92); ctx.lineTo(94, -78); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(46, -82, 54, -1.0, 0.6); ctx.stroke();
       } else if (this.state === 'projectile') {
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = 12;
-        ctx.beginPath();
-        ctx.moveTo(8, -88);
-        ctx.lineTo(52, -80);
-        ctx.stroke();
+        ctx.strokeStyle = this.color; ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.moveTo(8, -88); ctx.lineTo(52, -80); ctx.stroke();
       } else {
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.moveTo(12, -92 + breathe);
-        ctx.lineTo(28, -68 + breathe - runSwing * 0.4);
-        ctx.stroke();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(12, -92 + breathe); ctx.lineTo(28, -68 + breathe - runSwing * 0.4); ctx.stroke();
       }
 
       ctx.restore();
     }
   }
 
-  // Create Fighters
-  const p1 = new Fighter({
-    id: 'p1', name: 'ظل النيون', color: '#22d3ee', accent: '#7dd3fc', x: 340, facing: 1
-  });
-  const p2 = new Fighter({
-    id: 'p2', name: 'لهب النيون', color: '#f43f5e', accent: '#fda4af', x: 940, facing: -1
-  });
+  const p1 = new Fighter({ id: 'p1', name: 'ظل النيون', color: '#22d3ee', accent: '#7dd3fc', x: 340, facing: 1 });
+  const p2 = new Fighter({ id: 'p2', name: 'لهب النيون', color: '#f43f5e', accent: '#fda4af', x: 940, facing: -1 });
 
   // =========================================================
-  // 7. Adaptive AI Controller
+  // 7. Adaptive AI Controller (5 Difficulty Levels)
   // =========================================================
   function getAIInput(ai, target, dt) {
     const inp = { left: false, right: false, jump: false, block: false, light: false, heavy: false, proj: false, dash: false, ult: false };
     ai.aiCooldown -= dt;
     const dist = Math.abs(ai.x - target.x);
-    const diffMult = aiDifficulty === 'easy' ? 0.55 : (aiDifficulty === 'hard' ? 1.25 : 0.9);
+    const diffMult = (AI_LEVELS[aiDifficulty] || AI_LEVELS.normal).mult;
 
-    // React to incoming projectile
     const incomingProj = projectiles.find(pr => pr.owner !== ai.id && Math.abs(pr.x - ai.x) < 180 && ((ai.x > pr.x && pr.vx > 0) || (ai.x < pr.x && pr.vx < 0)));
-    if (incomingProj && Math.random() < 0.08 * diffMult) {
-      inp.jump = true;
-      return inp;
-    }
+    if (incomingProj && Math.random() < 0.08 * diffMult) { inp.jump = true; return inp; }
 
-    // Block close attacks
     if (['attack_light', 'attack_heavy', 'dash'].includes(target.state) && dist < 140 && Math.random() < 0.06 * diffMult) {
-      inp.block = true;
-      return inp;
+      inp.block = true; return inp;
     }
 
-    // Use ultimate when full & in range
-    if (ai.energy >= 100 && dist < 270 && ai.aiCooldown <= 0 && Math.random() < 0.55 * diffMult) {
-      inp.ult = true;
-      ai.aiCooldown = 0.8;
-      return inp;
+    if (ai.energy >= 100 && dist < 270 && ai.aiCooldown <= 0 && Math.random() < 0.5 * diffMult) {
+      inp.ult = true; ai.aiCooldown = 0.8; return inp;
     }
 
-    // Decision making
     if (ai.aiCooldown <= 0) {
       if (dist > 280) {
-        if (ai.energy >= 35 && Math.random() < 0.25 * diffMult) {
-          inp.dash = true;
-          ai.aiCooldown = 0.55;
-        } else if (ai.energy >= 25 && Math.random() < 0.28 * diffMult) {
-          inp.proj = true;
-          ai.aiCooldown = 0.7;
-        } else {
-          ai.aiAction = 'approach';
-          ai.aiCooldown = 0.25;
-        }
+        if (ai.energy >= 35 && Math.random() < 0.25 * diffMult) { inp.dash = true; ai.aiCooldown = 0.55; }
+        else if (ai.energy >= 25 && Math.random() < 0.28 * diffMult) { inp.proj = true; ai.aiCooldown = 0.7; }
+        else { ai.aiAction = 'approach'; ai.aiCooldown = 0.25; }
       } else if (dist > 110) {
-        if (ai.energy >= 35 && Math.random() < 0.22 * diffMult) {
-          inp.dash = true; ai.aiCooldown = 0.5;
-        } else if (Math.random() < 0.35) {
-          ai.aiAction = 'approach'; ai.aiCooldown = 0.18;
-        } else {
-          inp.heavy = true; ai.aiCooldown = 0.42 / diffMult;
-        }
+        if (ai.energy >= 35 && Math.random() < 0.22 * diffMult) { inp.dash = true; ai.aiCooldown = 0.5; }
+        else if (Math.random() < 0.35) { ai.aiAction = 'approach'; ai.aiCooldown = 0.18; }
+        else { inp.heavy = true; ai.aiCooldown = 0.42 / diffMult; }
       } else {
         const r = Math.random();
         if (r < 0.42) { inp.light = true; ai.aiCooldown = 0.26 / diffMult; }
@@ -1177,11 +1197,9 @@
     }
 
     if (ai.aiAction === 'approach') {
-      if (target.x > ai.x) inp.right = true;
-      else inp.left = true;
+      if (target.x > ai.x) inp.right = true; else inp.left = true;
     } else if (ai.aiAction === 'retreat') {
-      if (target.x > ai.x) inp.left = true;
-      else inp.right = true;
+      if (target.x > ai.x) inp.left = true; else inp.right = true;
     }
     return inp;
   }
@@ -1214,40 +1232,22 @@
     };
   }
 
-  function getP2Input() {
-    return {
-      left: keys.has('ArrowLeft'),
-      right: keys.has('ArrowRight'),
-      jump: justPressed.has('ArrowUp'),
-      block: keys.has('ArrowDown'),
-      light: justPressed.has('Digit1') || justPressed.has('Numpad1'),
-      heavy: justPressed.has('Digit2') || justPressed.has('Numpad2'),
-      proj: justPressed.has('Digit3') || justPressed.has('Numpad3'),
-      dash: justPressed.has('Digit4') || justPressed.has('Numpad4'),
-      ult: justPressed.has('Digit5') || justPressed.has('Numpad5'),
-    };
-  }
-
   // =========================================================
-  // 8. Collision Detection (AABB Hitbox vs Hurtbox)
+  // 8. Collision Detection
   // =========================================================
   function rectsOverlap(a, b) {
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   }
 
   function resolveCombat() {
-    // Push fighters apart if overlapping
     const minDist = 52;
     const dx = p2.x - p1.x;
     if (Math.abs(dx) < minDist && Math.abs(p1.y - p2.y) < 90) {
       const push = (minDist - Math.abs(dx)) / 2;
-      if (dx >= 0) { p1.x -= push; p2.x += push; }
-      else { p1.x += push; p2.x -= push; }
+      if (dx >= 0) { p1.x -= push; p2.x += push; } else { p1.x += push; p2.x += push; }
     }
 
-    // Melee hitboxes
-    const pairs = [[p1, p2], [p2, p1]];
-    for (const [atk, def] of pairs) {
+    for (const [atk, def] of [[p1, p2], [p2, p1]]) {
       const hb = atk.getHitbox();
       if (hb && rectsOverlap(hb, def.getHurtbox())) {
         atk.hasHit = true;
@@ -1256,7 +1256,6 @@
       }
     }
 
-    // Projectiles
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const pr = projectiles[i];
       const target = pr.owner === 'p1' ? p2 : p1;
@@ -1271,7 +1270,7 @@
   }
 
   // =========================================================
-  // 9. Match Flow (Rounds, Timer, Banner, HUD)
+  // 9. Match Flow (Rounds, Timer, Banner, Rewards)
   // =========================================================
   let bannerTimer = 0;
   function showBanner(text, color = '#ffffff', dur = 1.1) {
@@ -1287,9 +1286,10 @@
     roundNum = 1;
     p1.roundsWon = 0;
     p2.roundsWon = 0;
-    p1.energy = 30;
+    p1.energy = saveData.equippedPower === 'p_charge' ? 70 : 30;
     p2.energy = 30;
-    ui.p2Name.textContent = mode === 'ai' ? 'الذكاء الاصطناعي' : 'لهب النيون (2P)';
+    const lvl = AI_LEVELS[aiDifficulty] || AI_LEVELS.normal;
+    ui.p2Name.textContent = mode === 'ai' ? `روبوت (${lvl.name})` : 'لهب النيون (2P)';
     ui.p2Hint.style.display = mode === 'ai' ? 'none' : 'inline';
     ui.p2HintKeys.style.display = mode === 'ai' ? 'none' : 'inline';
 
@@ -1329,18 +1329,12 @@
   }
 
   function handleRoundTimeout() {
-    const winner = p1.hp >= p2.hp ? p1 : p2;
-    endRound(winner);
+    endRound(p1.hp >= p2.hp ? p1 : p2);
   }
 
   function togglePause() {
-    if (gameState === 'fighting') {
-      gameState = 'paused';
-      ui.pause.classList.remove('hidden');
-    } else if (gameState === 'paused') {
-      gameState = 'fighting';
-      ui.pause.classList.add('hidden');
-    }
+    if (gameState === 'fighting') { gameState = 'paused'; ui.pause.classList.remove('hidden'); }
+    else if (gameState === 'paused') { gameState = 'fighting'; ui.pause.classList.add('hidden'); }
   }
 
   function goHome() {
@@ -1351,32 +1345,24 @@
     ui.controlsHint.classList.add('hidden');
     ui.touchControls.classList.add('hidden');
     ui.menu.classList.remove('hidden');
+    updateEconomyUI();
   }
 
   function updateHUD() {
     const p1Pct = `${(p1.hp / p1.maxHp) * 100}%`;
     const p2Pct = `${(p2.hp / p2.maxHp) * 100}%`;
-    ui.p1Hp.style.width = p1Pct;
-    ui.p1HpLag.style.width = p1Pct;
-    ui.p2Hp.style.width = p2Pct;
-    ui.p2HpLag.style.width = p2Pct;
-
+    ui.p1Hp.style.width = p1Pct; ui.p1HpLag.style.width = p1Pct;
+    ui.p2Hp.style.width = p2Pct; ui.p2HpLag.style.width = p2Pct;
     ui.p1En.style.width = `${(p1.energy / p1.maxEnergy) * 100}%`;
     ui.p2En.style.width = `${(p2.energy / p2.maxEnergy) * 100}%`;
     ui.timer.textContent = Math.ceil(roundTimer);
 
-    // Combo badges
-    if (p1.combo >= 2) {
-      ui.p1Combo.textContent = `${p1.combo} كومبو!`;
-      ui.p1Combo.style.opacity = '1';
-    } else ui.p1Combo.style.opacity = '0';
+    if (p1.combo >= 2) { ui.p1Combo.textContent = `${p1.combo} كومبو!`; ui.p1Combo.style.opacity = '1'; }
+    else ui.p1Combo.style.opacity = '0';
 
-    if (p2.combo >= 2) {
-      ui.p2Combo.textContent = `${p2.combo} كومبو!`;
-      ui.p2Combo.style.opacity = '1';
-    } else ui.p2Combo.style.opacity = '0';
+    if (p2.combo >= 2) { ui.p2Combo.textContent = `${p2.combo} كومبو!`; ui.p2Combo.style.opacity = '1'; }
+    else ui.p2Combo.style.opacity = '0';
 
-    // Round pips
     [...ui.p1Rounds.children].forEach((el, i) => {
       el.className = `w-3 h-3 sm:w-4 sm:h-4 rounded-full border-2 border-cyan-400 transition-all ${i < p1.roundsWon ? 'bg-cyan-400 shadow-[0_0_10px_#22d3ee]' : 'bg-transparent'}`;
     });
@@ -1389,7 +1375,6 @@
   // 10. Cyberpunk Arena Rendering
   // =========================================================
   function drawArena(t) {
-    // Sky gradient
     const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
     sky.addColorStop(0, '#04060e');
     sky.addColorStop(0.55, '#0b1430');
@@ -1397,7 +1382,6 @@
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-    // Neon Moon
     ctx.save();
     ctx.shadowColor = '#f43f5e';
     ctx.shadowBlur = 45;
@@ -1410,7 +1394,6 @@
     ctx.fill();
     ctx.restore();
 
-    // Parallax buildings
     const camShift = ((p1.x + p2.x) / 2 - WORLD_W / 2) * 0.08;
     for (const b of bgBuildings) {
       const parallax = b.layer === 0 ? 0.45 : 0.9;
@@ -1424,7 +1407,6 @@
       ctx.strokeRect(bx, by, b.w, b.h);
       ctx.globalAlpha = 1;
 
-      // Windows
       ctx.fillStyle = b.accent;
       for (let wy = by + 18; wy < GROUND_Y - 25; wy += 24) {
         for (let wx = bx + 12; wx < bx + b.w - 14; wx += 18) {
@@ -1437,53 +1419,40 @@
       ctx.globalAlpha = 1;
     }
 
-    // Reflective Cyberpunk Floor
     const floorGrad = ctx.createLinearGradient(0, GROUND_Y, 0, WORLD_H);
     floorGrad.addColorStop(0, '#131d3d');
     floorGrad.addColorStop(1, '#050814');
     ctx.fillStyle = floorGrad;
     ctx.fillRect(0, GROUND_Y, WORLD_W, WORLD_H - GROUND_Y);
 
-    // Horizon Neon Line
     ctx.save();
     ctx.strokeStyle = '#22d3ee';
     ctx.lineWidth = 4;
     ctx.shadowColor = '#22d3ee';
     ctx.shadowBlur = 18;
-    ctx.beginPath();
-    ctx.moveTo(0, GROUND_Y);
-    ctx.lineTo(WORLD_W, GROUND_Y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(WORLD_W, GROUND_Y); ctx.stroke();
     ctx.restore();
 
-    // Perspective grid lines on floor
     ctx.strokeStyle = 'rgba(34,211,238,0.18)';
     ctx.lineWidth = 1.5;
     for (let i = -8; i <= 8; i++) {
-      ctx.beginPath();
-      ctx.moveTo(WORLD_W / 2 + i * 75, GROUND_Y);
-      ctx.lineTo(WORLD_W / 2 + i * 190, WORLD_H);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(WORLD_W / 2 + i * 75, GROUND_Y); ctx.lineTo(WORLD_W / 2 + i * 190, WORLD_H); ctx.stroke();
     }
     for (let y = GROUND_Y + 24; y < WORLD_H; y += 28) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(WORLD_W, y);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
     }
   }
 
   // =========================================================
-  // 11. Main Loop (Clamped Delta Time + Hitstop + SlowMo)
+  // 11. Main Loop
   // =========================================================
   let lastTime = performance.now();
   let totalTime = 0;
 
   function loop(now) {
     requestAnimationFrame(loop);
-    let rawDt = (now - lastTime) / 1000;
+    let rawDt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
-    rawDt = Math.min(rawDt, 0.05); // Clamp to prevent physics glitches
     totalTime += rawDt;
 
     if (bannerTimer > 0) {
@@ -1493,13 +1462,8 @@
 
     if (gameState !== 'paused') {
       let dt = rawDt;
-      if (hitStop > 0) {
-        hitStop -= rawDt;
-        dt = 0;
-      } else if (slowMoTimer > 0) {
-        slowMoTimer -= rawDt;
-        dt *= 0.35;
-      }
+      if (hitStop > 0) { hitStop -= rawDt; dt = 0; }
+      else if (slowMoTimer > 0) { slowMoTimer -= rawDt; dt *= 0.35; }
 
       if (gameState === 'intro') {
         stateTimer -= rawDt;
@@ -1508,10 +1472,8 @@
         roundTimer = Math.max(0, roundTimer - dt);
         if (roundTimer <= 0) handleRoundTimeout();
 
-        const p1Inp = getP1Input();
-        const p2Inp = mode === 'ai' ? getAIInput(p2, p1, dt) : getP2Input();
-        p1.update(dt, p2, p1Inp);
-        p2.update(dt, p1, p2Inp);
+        p1.update(dt, p2, getP1Input());
+        p2.update(dt, p1, mode === 'ai' ? getAIInput(p2, p1, dt) : getP2Input());
         resolveCombat();
       } else if (gameState === 'roundOver') {
         p1.update(dt, p2, null);
@@ -1523,6 +1485,22 @@
             const champ = p1.roundsWon >= 2 ? p1 : p2;
             ui.winnerTitle.textContent = `الفائز: ${champ.name}!`;
             ui.winnerSub.textContent = `النتيجة النهائية: ${p1.roundsWon} - ${p2.roundsWon}`;
+
+            // Award coins & achievement progress ONLY when Player 1 beats AI
+            if (mode === 'ai' && champ === p1) {
+              const lvl = AI_LEVELS[aiDifficulty] || AI_LEVELS.normal;
+              saveData.coins += lvl.reward;
+              saveData.wins += 1;
+              if (['hard', 'insane', 'legend'].includes(aiDifficulty)) saveData.hardWins += 1;
+              if (aiDifficulty === 'legend') saveData.legendWins += 1;
+              persist();
+              updateEconomyUI();
+              ui.winnerReward.textContent = `🎁 مكافأة الفوز (${lvl.name}): +${lvl.reward} 🪙`;
+              ui.winnerReward.classList.remove('hidden');
+            } else {
+              ui.winnerReward.classList.add('hidden');
+            }
+
             ui.gameover.classList.remove('hidden');
           } else {
             roundNum += 1;
@@ -1531,7 +1509,6 @@
         }
       }
 
-      // Update projectiles
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const pr = projectiles[i];
         pr.x += pr.vx * dt;
@@ -1540,21 +1517,15 @@
         if (pr.life <= 0 || pr.x < -50 || pr.x > WORLD_W + 50) projectiles.splice(i, 1);
       }
 
-      // Update particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.x += pt.vx * dt;
-        pt.y += pt.vy * dt;
-        pt.vy += 420 * dt;
-        pt.life -= dt;
+        pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 420 * dt; pt.life -= dt;
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
-      // Update floating texts
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
-        ft.y -= 55 * dt;
-        ft.life -= dt;
+        ft.y -= 55 * dt; ft.life -= dt;
         if (ft.life <= 0) floatingTexts.splice(i, 1);
       }
 
@@ -1564,11 +1535,9 @@
       if (gameState !== 'menu') updateHUD();
     }
 
-    // Clear outer canvas
     ctx.fillStyle = '#05070f';
     ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
 
-    // Transform into virtual arena space with screen shake
     const shakeX = screenShake ? (Math.random() - 0.5) * screenShake : 0;
     const shakeY = screenShake ? (Math.random() - 0.5) * screenShake : 0;
     ctx.save();
@@ -1577,62 +1546,46 @@
 
     drawArena(totalTime);
 
-    // Dramatic dark tint during Ultimate
     if (ultimateOverlay > 0) {
       ctx.fillStyle = `rgba(2, 6, 23, ${ultimateOverlay})`;
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
     }
 
-    // Draw fighters
     p1.draw(ctx);
     p2.draw(ctx);
 
-    // Draw projectiles
     for (const pr of projectiles) {
       ctx.save();
-      ctx.shadowColor = pr.color;
-      ctx.shadowBlur = 22;
+      ctx.shadowColor = pr.color; ctx.shadowBlur = 22;
       ctx.fillStyle = pr.color;
-      ctx.beginPath();
-      ctx.arc(pr.x, pr.y, pr.radius, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.radius, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(pr.x, pr.y, pr.radius * 0.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.radius * 0.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    // Draw particles
     for (const pt of particles) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
       ctx.fillStyle = pt.color;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    // Draw floating texts
     for (const ft of floatingTexts) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
       ctx.font = `900 ${Math.round(28 * ft.scale)}px Cairo, sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillStyle = ft.color;
-      ctx.shadowColor = ft.color;
-      ctx.shadowBlur = 12;
+      ctx.shadowColor = ft.color; ctx.shadowBlur = 12;
       ctx.fillText(ft.text, ft.x, ft.y);
       ctx.restore();
     }
 
-    // Impact Flash
     if (flashAlpha > 0) {
-      ctx.fillStyle = flashColor;
-      ctx.globalAlpha = flashAlpha;
-      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-      ctx.globalAlpha = 1;
+      ctx.fillStyle = flashColor; ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H); ctx.globalAlpha = 1;
     }
 
     ctx.restore();
@@ -1640,8 +1593,259 @@
   }
 
   // =========================================================
-  // 12. UI Event Wiring
+  // 12. Modals Rendering & Event Wiring
   // =========================================================
+  let currentShopCat = 'weapons';
+
+  function renderShop() {
+    const grid = document.getElementById('shop-grid');
+    document.getElementById('shop-coins').textContent = saveData.coins;
+
+    if (currentShopCat === 'weapons') {
+      grid.innerHTML = WEAPONS.map(w => {
+        const owned = saveData.ownedWeapons.includes(w.id);
+        const eq = saveData.equippedWeapon === w.id;
+        const label = eq ? 'مجهّز ✓' : owned ? 'تجهيز' : `شراء (${w.price} 🪙)`;
+        const btnCls = eq
+          ? 'bg-emerald-500 text-slate-950'
+          : owned
+            ? 'bg-slate-800 text-slate-100 border border-white/15 hover:bg-slate-700'
+            : 'bg-cyan-400 text-slate-950 hover:bg-cyan-300';
+        return `
+          <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-black text-base text-white mb-1">${w.name}</h3>
+              <p class="text-xs text-slate-300">${w.desc}</p>
+            </div>
+            <button data-weapon="${w.id}" class="buy-weapon cursor-pointer w-full py-2.5 rounded-xl font-black text-xs transition ${btnCls}">${label}</button>
+          </div>`;
+      }).join('');
+      grid.querySelectorAll('.buy-weapon').forEach(b => b.addEventListener('click', () => buyOrEquipWeapon(b.dataset.weapon)));
+    } else if (currentShopCat === 'powers') {
+      grid.innerHTML = POWERS.map(p => {
+        const owned = saveData.ownedPowers.includes(p.id);
+        const eq = saveData.equippedPower === p.id;
+        const label = eq ? 'مفعّلة ✓' : owned ? 'تفعيل' : `شراء (${p.price} 🪙)`;
+        const btnCls = eq
+          ? 'bg-purple-400 text-slate-950'
+          : owned
+            ? 'bg-slate-800 text-slate-100 border border-white/15 hover:bg-slate-700'
+            : 'bg-cyan-400 text-slate-950 hover:bg-cyan-300';
+        return `
+          <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-black text-base text-white mb-1">${p.name}</h3>
+              <p class="text-xs text-slate-300">${p.desc}</p>
+            </div>
+            <button data-power="${p.id}" class="buy-power cursor-pointer w-full py-2.5 rounded-xl font-black text-xs transition ${btnCls}">${label}</button>
+          </div>`;
+      }).join('');
+      grid.querySelectorAll('.buy-power').forEach(b => b.addEventListener('click', () => buyOrEquipPower(b.dataset.power)));
+    } else {
+      const now = Date.now();
+      grid.innerHTML = CRATES.map(c => {
+        const unlockAt = saveData.activeCrates[c.id];
+        let btnHtml = `<button data-crate="${c.id}" class="buy-crate cursor-pointer w-full py-2.5 rounded-xl font-black text-xs bg-yellow-400 text-slate-950 hover:bg-yellow-300">شراء وبدء العداد (${c.price} 🪙)</button>`;
+        if (unlockAt) {
+          const left = Math.ceil((unlockAt - now) / 1000);
+          if (left > 0) {
+            const m = Math.floor(left / 60), s = String(left % 60).padStart(2, '0');
+            btnHtml = `<button disabled class="w-full py-2.5 rounded-xl font-black text-xs bg-slate-800 text-slate-300 border border-white/10 opacity-75">⏳ يفتح بعد ${m}:${s}</button>`;
+          } else {
+            btnHtml = `<button data-open="${c.id}" class="open-crate cursor-pointer w-full py-2.5 rounded-xl font-black text-xs bg-emerald-400 text-slate-950 hover:bg-emerald-300">🎉 افتح الصندوق الآن!</button>`;
+          }
+        }
+        return `
+          <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-black text-base text-white mb-1">${c.name}</h3>
+              <p class="text-xs text-slate-300">${c.desc}</p>
+            </div>
+            ${btnHtml}
+          </div>`;
+      }).join('');
+      grid.querySelectorAll('.buy-crate').forEach(b => b.addEventListener('click', () => buyCrate(b.dataset.crate)));
+      grid.querySelectorAll('.open-crate').forEach(b => b.addEventListener('click', () => openCrate(b.dataset.open)));
+    }
+  }
+
+  function buyOrEquipWeapon(id) {
+    const w = WEAPONS.find(x => x.id === id);
+    if (!w) return;
+    if (saveData.ownedWeapons.includes(id)) {
+      saveData.equippedWeapon = id;
+      showToast(`تم تجهيز ${w.name}`);
+    } else if (saveData.coins >= w.price) {
+      saveData.coins -= w.price;
+      saveData.ownedWeapons.push(id);
+      saveData.equippedWeapon = id;
+      showToast(`مبروك! اشتريت ${w.name}`);
+    } else {
+      return showToast('عملاتك غير كافية!');
+    }
+    persist(); updateEconomyUI(); renderShop();
+  }
+
+  function buyOrEquipPower(id) {
+    const p = POWERS.find(x => x.id === id);
+    if (!p) return;
+    if (saveData.ownedPowers.includes(id)) {
+      saveData.equippedPower = saveData.equippedPower === id ? null : id;
+      showToast(saveData.equippedPower ? `تم تفعيل ${p.name}` : `تم إيقاف ${p.name}`);
+    } else if (saveData.coins >= p.price) {
+      saveData.coins -= p.price;
+      saveData.ownedPowers.push(id);
+      saveData.equippedPower = id;
+      showToast(`مبروك! فتحت قدرة ${p.name}`);
+    } else {
+      return showToast('عملاتك غير كافية!');
+    }
+    persist(); updateEconomyUI(); renderShop();
+  }
+
+  function buyCrate(id) {
+    const c = CRATES.find(x => x.id === id);
+    if (!c) return;
+    if (saveData.coins < c.price) return showToast('عملاتك غير كافية للصندوق!');
+    saveData.coins -= c.price;
+    saveData.activeCrates[id] = Date.now() + c.seconds * 1000;
+    showToast(`بدأ عداد ${c.name}!`);
+    persist(); updateEconomyUI(); renderShop();
+  }
+
+  function openCrate(id) {
+    const c = CRATES.find(x => x.id === id);
+    if (!c) return;
+    const reward = Math.floor(Math.random() * (c.max - c.min + 1)) + c.min;
+    saveData.coins += reward;
+    saveData.cratesOpened += 1;
+    delete saveData.activeCrates[id];
+    showToast(`🎁 كسبت ${reward} عملة من ${c.name}!`);
+    persist(); updateEconomyUI(); renderShop();
+  }
+
+  function renderDaily() {
+    const today = new Date().toDateString();
+    const canClaim = saveData.lastDailyDate !== today;
+    document.getElementById('daily-grid').innerHTML = DAILY_REWARDS.map((rew, i) => {
+      const done = i < saveData.dailyDay;
+      const isToday = i === saveData.dailyDay && canClaim;
+      const cls = done ? 'border-emerald-400/70 opacity-70' : isToday ? 'border-yellow-400 shadow-[0_0_16px_rgba(250,204,21,0.3)]' : 'border-white/10';
+      return `<div class="bg-slate-900/90 border ${cls} rounded-xl p-3 text-center">
+        <div class="text-[11px] text-slate-300">اليوم ${i + 1}</div>
+        <div class="font-black text-yellow-300 mt-1 text-sm">+${rew} 🪙</div>
+      </div>`;
+    }).join('');
+    const btn = document.getElementById('btn-claim-daily');
+    btn.disabled = !canClaim;
+    btn.textContent = canClaim ? `استلم مكافأة اليوم (${DAILY_REWARDS[saveData.dailyDay]} 🪙)` : 'استلمت مكافأة اليوم ✓ — ارجع بكرة';
+  }
+
+  document.getElementById('btn-claim-daily').addEventListener('click', () => {
+    const today = new Date().toDateString();
+    if (saveData.lastDailyDate === today) return;
+    const rew = DAILY_REWARDS[saveData.dailyDay];
+    saveData.coins += rew;
+    saveData.lastDailyDate = today;
+    saveData.dailyDay = (saveData.dailyDay + 1) % DAILY_REWARDS.length;
+    showToast(`📅 أخذت مكافأة اليوم: +${rew} عملة!`);
+    persist(); updateEconomyUI(); renderDaily();
+  });
+
+  function getAchProgress(type) {
+    if (type === 'wins') return saveData.wins;
+    if (type === 'bought') return (saveData.ownedWeapons.length - 1) + saveData.ownedPowers.length;
+    if (type === 'crates') return saveData.cratesOpened;
+    if (type === 'hardWins') return saveData.hardWins;
+    if (type === 'legendWins') return saveData.legendWins;
+    return 0;
+  }
+
+  function renderAchievements() {
+    document.getElementById('ach-grid').innerHTML = ACHIEVEMENTS.map(a => {
+      const prog = Math.min(getAchProgress(a.type), a.target);
+      const pct = Math.round((prog / a.target) * 100);
+      const claimed = saveData.claimedAch.includes(a.id);
+      const ready = prog >= a.target && !claimed;
+      const btnCls = ready ? 'bg-yellow-400 text-slate-950 hover:bg-yellow-300 cursor-pointer' : 'bg-slate-800 text-slate-400 border border-white/10 opacity-60 cursor-not-allowed';
+      return `
+        <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-black text-sm sm:text-base text-white">${a.name}</h3>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${a.badge}">${a.tier}</span>
+            </div>
+            <p class="text-xs text-slate-300">${a.desc}</p>
+            <div class="text-xs font-bold text-yellow-300 my-2">الجائزة: +${a.reward} 🪙</div>
+            <div class="h-2 bg-slate-950 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-l from-emerald-400 to-cyan-400 transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">التقدّم: ${prog} / ${a.target}</div>
+          </div>
+          <button data-ach="${a.id}" ${ready ? '' : 'disabled'} class="claim-ach w-full py-2.5 rounded-xl font-black text-xs transition ${btnCls}">
+            ${claimed ? 'تم الاستلام ✓' : ready ? `استلام +${a.reward} 🪙` : 'قيد الإنجاز'}
+          </button>
+        </div>`;
+    }).join('');
+    document.querySelectorAll('.claim-ach').forEach(b => b.addEventListener('click', () => claimAch(b.dataset.ach)));
+  }
+
+  function claimAch(id) {
+    const a = ACHIEVEMENTS.find(x => x.id === id);
+    if (!a || saveData.claimedAch.includes(id)) return;
+    saveData.claimedAch.push(id);
+    saveData.coins += a.reward;
+    showToast(`🏆 إنجاز مكتمل: ${a.name} (+${a.reward} عملة)`);
+    persist(); updateEconomyUI(); renderAchievements();
+  }
+
+  // Open/Close Modals
+  document.getElementById('btn-open-shop').addEventListener('click', () => { renderShop(); document.getElementById('shop-modal').classList.remove('hidden'); });
+  document.getElementById('btn-open-daily').addEventListener('click', () => { renderDaily(); document.getElementById('daily-modal').classList.remove('hidden'); });
+  document.getElementById('btn-open-ach').addEventListener('click', () => { renderAchievements(); document.getElementById('ach-modal').classList.remove('hidden'); });
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.add('hidden'));
+  });
+
+  // Shop sub-tabs
+  document.querySelectorAll('.shop-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.shop-tab').forEach(b => {
+        b.className = 'shop-tab cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-white/10 text-slate-300';
+      });
+      btn.className = 'shop-tab cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200';
+      currentShopCat = btn.dataset.cat;
+      renderShop();
+    });
+  });
+
+  // 5-level AI difficulty buttons
+  function syncDiffButtons() {
+    document.querySelectorAll('.diff-btn').forEach(b => {
+      const active = b.getAttribute('data-diff') === aiDifficulty;
+      b.className = active
+        ? 'diff-btn cursor-pointer px-3 py-1.5 rounded-lg bg-cyan-500/30 border border-cyan-400 text-cyan-200 font-bold'
+        : 'diff-btn cursor-pointer px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white';
+    });
+  }
+  document.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      aiDifficulty = btn.getAttribute('data-diff');
+      saveData.aiDifficulty = aiDifficulty;
+      persist();
+      syncDiffButtons();
+    });
+  });
+
+  // Live 1-second crate countdown refresh
+  setInterval(() => {
+    const shopOpen = !document.getElementById('shop-modal').classList.contains('hidden');
+    if (shopOpen && currentShopCat === 'crates' && Object.keys(saveData.activeCrates).length > 0) {
+      renderShop();
+    }
+  }, 1000);
+
+  // Core game buttons
   document.getElementById('btn-mode-ai').addEventListener('click', () => startMatch('ai'));
   document.getElementById('btn-mode-2p').addEventListener('click', () => startMatch('2p'));
   document.getElementById('btn-rematch').addEventListener('click', () => startMatch(mode));
@@ -1653,23 +1857,13 @@
 
   ui.btnMute.addEventListener('click', () => {
     sfx.unlock();
-    const muted = sfx.toggleMute();
-    ui.btnMute.textContent = muted ? '🔇' : '🔊';
+    ui.btnMute.textContent = sfx.toggleMute() ? '🔇' : '🔊';
   });
 
-  document.querySelectorAll('.diff-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      aiDifficulty = btn.getAttribute('data-diff');
-      document.querySelectorAll('.diff-btn').forEach((b) => {
-        b.className = 'diff-btn px-3 py-1 rounded-lg glass-panel border border-white/10 text-slate-300 hover:text-white';
-      });
-      btn.className = 'diff-btn px-3 py-1 rounded-lg bg-cyan-500/30 border border-cyan-400 text-cyan-200 font-bold';
-    });
-  });
-
-  window.addEventListener('load', () => {
-    requestAnimationFrame(loop);
-  });
+  // Initial sync & start loop
+  syncDiffButtons();
+  updateEconomyUI();
+  window.addEventListener('load', () => requestAnimationFrame(loop));
 })();
 </script>
 </body>
